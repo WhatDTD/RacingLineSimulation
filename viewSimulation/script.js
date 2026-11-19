@@ -263,7 +263,16 @@ importSimulation.addEventListener('change', async (event) => {
   resetAnimations();
   pauseAnimations();
 
-  const simulation = JSON.parse(await file.text());
+  //decompression process
+  let simJson;
+  try{
+    const decompressedStream = file.stream().pipeThrough(new DecompressionStream("gzip"));
+    simJson = await new Response(decompressedStream).text();
+  } catch (err) {
+    //to support uncompressed files
+    simJson = await file.text();
+  }
+  const simulation = JSON.parse(simJson);
   const simulationAnimation = await new SimulationAnimation(simulation, file.name, scene, engine);
   if(!bestSimulation || await simulationAnimation.simulatedLap.totalTime < bestSimulation.simulatedLap.totalTime) bestSimulation = await simulationAnimation;
   if(!worstSimulation || await simulationAnimation.simulatedLap.totalTime > worstSimulation.simulatedLap.totalTime) worstSimulation = await simulationAnimation;

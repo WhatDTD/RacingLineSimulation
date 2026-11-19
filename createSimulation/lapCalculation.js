@@ -12,6 +12,19 @@ function calculateLap(SimCar, data, simulationStartVelocity, airDens, trackGrip)
         return Math.floor(Math.random() * (maxFloored - minCeiled) + minCeiled); // The maximum is exclusive and the minimum is inclusive
     }
 
+    function sortArrayByObjectProperty(array, property, order){ //for future features
+        function compare(a, b) {
+            if (a[property] < b[property]){
+              return -1*order;
+            }
+            if (a[property] > b[property]){
+              return 1*order;
+            }
+            return 0;
+        }
+        array.sort(compare);
+    }
+
 
 
     //Lift Force
@@ -67,10 +80,10 @@ function calculateLap(SimCar, data, simulationStartVelocity, airDens, trackGrip)
         }
         let minV = gears[gear-1]/3.6;
         let maxV = gears[gear]/3.6;
-        let expectedVgap = gears[gears.length-1]/(gears.length-1)/3.6;
+        let startPowerMul = Math.pow(gear/(gears.length - 1), 1/Pg);
+        let expectedVgap = (gears[gears.length-1]/(gears.length-1)/3.6)*Math.pow(startPowerMul, 1/5)*1.7;
         let actualVgap = maxV - minV;
         let gearEfficency = expectedVgap/actualVgap;
-        let startPowerMul = Math.pow(gear/(gears.length - 1), 1/Pg);
         //The higher the gear the less we drop power
         //Pg determines how much the power drops at the gear change
         //The higher the value the less the power drops
@@ -293,7 +306,7 @@ function calculateLap(SimCar, data, simulationStartVelocity, airDens, trackGrip)
 
             let roll = nodes[i].roll * getDirection(nodes[i-1].x, nodes[i-1].z, nodes[i].x, nodes[i].z, nodes[i+1].x, nodes[i+1].z);
             let pitch = Math.asin((nodes[i+1].y - nodes[i].y)/nodes[i].d);
-            let P = calculatePowerCurveValue(car.gearBox.gears, V, car.Power, 550/car.Power);
+            let P = calculatePowerCurveValue(car.gearBox.gears, V, car.Power, 500/car.Power);
             let Fl = calculateLiftForce(p, V, Cl, A, constantLoad);
             let Fc = calculateCentripetalForce(m, V, nodes[i].r);
             let N = calculateNormalForce(m, g, Fl, Fc, pitch, roll);

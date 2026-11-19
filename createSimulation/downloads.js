@@ -98,12 +98,25 @@ function decStringWithComma(num, dec){
 }
 
 
-function downloadLineJson(obj){
-    const json = JSON.stringify(obj, null, 2);
-    const blob = new Blob(
-      [json],
-      { type: "application/json" }
-    );
+let fileCompression = true; //reduces file size by 80%
+async function downloadLineJson(obj){
+    let json;
+    let blob;
+    if(fileCompression){
+        json = JSON.stringify(obj);
+
+        const stream = new Blob([json]).stream();
+        const compressedStream = stream.pipeThrough(new CompressionStream("gzip"));
+        blob = await new Response(compressedStream).blob();
+    }else{
+        json = JSON.stringify(obj, null, 2); //to make it more readable
+
+        blob = new Blob(
+        [json],
+        { type: "application/json" }
+        );
+    }
+
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
