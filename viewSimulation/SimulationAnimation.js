@@ -22,8 +22,7 @@ class SimulationAnimation{
         this.maxG = Math.max(Math.abs(simulatedLap.nodes[0].longitudinalG), Math.abs(simulatedLap.nodes[0].lateralG));
         this.simulatedLap.nodes.forEach(node => {
           if(this.maxG && node.longitudinalG && node.lateralG){
-            this.maxG = Math.max(this.maxG, Math.abs(node.longitudinalG));
-            this.maxG = Math.max(this.maxG, Math.abs(node.lateralG));
+            this.maxG = Math.max(this.maxG, Math.sqrt(node.longitudinalG**2 + node.lateralG**2));
           }
         });
 

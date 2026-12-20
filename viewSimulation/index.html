@@ -47,8 +47,10 @@
       <div class="flex">
         <div class="flexStart">
           <div>Lap Time: <span class="statsData" id="statsLapTime">0:00.000</span></div>
+          <div>Distance: <span class="statsData" id="statsDistance">0 m</span></div>
           <div>Max speed: <span class="statsData" id="statsMaxSpeed">0 km/h</span></div>
           <div>Avrg speed: <span class="statsData" id="statsAvrgSpeed">0 km/h</span></div>
+          <div>G peak: <span class="statsData" id="statsGpeak">0 G</span></div>
         </div>
 
         <div>
@@ -59,6 +61,8 @@
           <div>Full Throttle percentage: <span class="statsData" id="statsFullThrottlePc">0%</span></div>
           <div>Throttle percentage: <span class="statsData" id="statsThrottlePc">0%</span></div>
           <div>Brake percentage: <span class="statsData" id="statsBrakePc">0%</span></div>
+          <div>Energy on power: <span class="statsData" id="statsEnergyOnPower">0 MJ</span></div>
+          <div>Energy on braking: <span class="statsData" id="statsEnergyOnBrake">0 MJ</span></div>
         </div>
       </div>
       
@@ -77,18 +81,7 @@
       </div>
     </div>
 
-    <div class="box" id="telemetryBox">
-      <div class="title is-6" id="carName">No Car</div>
-      <progress class="progress is-danger" id="brakeBar" value="0" max="100"></progress>
-      <progress class="progress is-info" id="RPMbar" value="0" max="0"></progress>
-      <progress class="progress is-success" id="throttleBar" value="0" max="100"></progress>
-      <div id="RPM">0</div>
-      <div class="title is-3" id="gear">N</div>
-      <div class="title is-4" id="speed">0</div>
-      <hr id="division">
-      <div id="deltaLabel">Delta:</div>
-      <div id="delta">+0.000</div>
-    </div>
+    <div id="telemetryBox"></div>
 
     <div class="box" style="background-color: rgba(0, 3, 30, 0.4);" id="Gmeter">
       <canvas id="GmeterCanvas"></canvas>
@@ -122,6 +115,7 @@
     <script src="Gmeter.js"></script>
     <script src="trackMap.js"></script>
     <script src="simulationsTransparency.js"></script>
+    <script src="telemetrySvg.js"></script>
     <script src="telemetry.js"></script>
     <script src="stats.js"></script>
     <script src="uiMenu.js"></script>

@@ -102,11 +102,15 @@ function calculateBrakeStats(simLap){
 
 
 const statsLapTime = document.querySelector("#statsLapTime");
+const statsDistance = document.querySelector("#statsDistance");
 const statsMaxSpeed = document.querySelector("#statsMaxSpeed");
 const statsAvrgSpeed = document.querySelector("#statsAvrgSpeed");
+const statsGpeak = document.querySelector("#statsGpeak");
 const statsFullThrottlePc = document.querySelector("#statsFullThrottlePc");
 const statsThrottlePc = document.querySelector("#statsThrottlePc");
 const statsBrakePc = document.querySelector("#statsBrakePc");
+const statsEnergyOnPower = document.querySelector("#statsEnergyOnPower");
+const statsEnergyOnBrake = document.querySelector("#statsEnergyOnBrake");
 
 const FLlabel = document.querySelector("#FLlabel");
 const FRlabel = document.querySelector("#FRlabel");
@@ -120,11 +124,15 @@ const RR = document.querySelector("#RR");
 
 function defaultStats(){
     statsLapTime.innerHTML = "0:00.000";
+    statsDistance.innerHTML = "0 m"
     statsMaxSpeed.innerHTML = "0 Km/h";
     statsAvrgSpeed.innerHTML = "0 Km/h";
+    statsGpeak.innerHTML = "0 G";
     statsFullThrottlePc.innerHTML = "0%";
     statsThrottlePc.innerHTML = "0%";
     statsBrakePc.innerHTML = "0%";
+    statsEnergyOnPower.innerHTML = "0 MJ";
+    statsEnergyOnBrake.innerHTML = "0 MJ";
 
     FLlabel.innerHTML = "0%";
     FRlabel.innerHTML = "0%";
@@ -150,11 +158,15 @@ function updateStats(){
     };
 
     statsLapTime.innerHTML = secondsToTimeString(sim.totalTime, 3);
+    statsDistance.innerHTML = Math.round(simulationsList[currentCar].totalDistance)+" m";
     statsMaxSpeed.innerHTML = Math.round(sim.stats.maxV * 3.6) + " Km/h";
     statsAvrgSpeed.innerHTML = Math.round(sim.stats.avrgV * 3.6) + " Km/h";
+    statsGpeak.innerHTML = simulationsList[currentCar].maxG.toFixed(2)+ " G";
     statsFullThrottlePc.innerHTML = Math.round(sim.stats.fullThrottlePercentage) + "%";
     statsThrottlePc.innerHTML = Math.round(sim.stats.throttlePercentage) + "%";
     statsBrakePc.innerHTML = Math.round(sim.stats.brakePercentage) + "%";
+    statsEnergyOnPower.innerHTML = ((simulationsList[currentCar].totalEnergyOnPowerKJ)/1000).toFixed(2) + " MJ";
+    statsEnergyOnBrake.innerHTML = ((simulationsList[currentCar].totalEnergyOnBrakeKJ)/1000).toFixed(2) + " MJ";
 
     let minTyreStress = Math.min(sim.tyreStress.FL, sim.tyreStress.FR, sim.tyreStress.RL, sim.tyreStress.RR);
 
