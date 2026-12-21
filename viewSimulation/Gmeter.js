@@ -5,7 +5,7 @@ function hideShowGmeter(){
         GmeterElement.html.style.display = 'none';
         GmeterElement.visible = false;
     }else{
-        GmeterElement.html.style.display = 'block';
+        GmeterElement.html.style.display = 'flex';
         GmeterElement.visible = true;
     }
 }

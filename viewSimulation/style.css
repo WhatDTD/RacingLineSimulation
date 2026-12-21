@@ -16,7 +16,7 @@ html, body, #canvas {
 .slider {
   -webkit-appearance: none;
   width: 100%;
-  height: 15px;
+  height: 1.4vh;
   background: #d3d3d3;
   outline: none;
   opacity: 0.7;
@@ -32,16 +32,16 @@ html, body, #canvas {
 .slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 20px;
-  height: 25px;
+  width: 10%;
+  height: 2.5vh;
   background: #06061c;
   cursor: pointer;
   border-radius: 30%;
 }
 
 .slider::-moz-range-thumb {
-  width: 20px;
-  height: 25px;
+  width: 3vh;
+  height: 3vh;
   background: #06061c;
   cursor: pointer;
   border-radius: 30%;
@@ -57,7 +57,13 @@ html, body, #canvas {
     max-width: fit-content;
     max-height: 5vh;
     bottom: 10px;
+    padding: 0.9%;
 }
+
+#buttonsUi button{
+    font-size: 0.53vw;
+}
+
 
 #uiElementsMenu {
     position: absolute;
@@ -69,10 +75,12 @@ html, body, #canvas {
     min-width: fit-content;
     max-height: 5vh;
     top: 10px;
+    padding: 0.9%;
 }
 
 #uiElementsMenu button {
     min-width: 10%;
+    font-size: 0.53vw;
 }
 
 #trackMap, #trackMapSectors, #trackMapPoints {
@@ -80,6 +88,7 @@ html, body, #canvas {
     top: 10px;
     margin-left: 5px;
     padding: 1%;
+    min-width: 6vw;
 }
 
 #trackMapCanvas, #trackMapSectorsCanvas, #trackMapPointsCanvas{
@@ -88,10 +97,13 @@ html, body, #canvas {
 
 .mapZoomButtonsDiv{
     height: 1vh;
+    font-size: 1vw;
 }
 
-#nextCamera{
-    padding: 20%;
+.mapZoomButtonsDiv button{
+    width: 3vh;
+    height: 3vh;
+    font-size: 1.2vh;
 }
 
 #animationUi {
@@ -104,15 +116,21 @@ html, body, #canvas {
     grid-template-columns: 2vw 2vw 2vw 2vw 2vw;
     grid-template-rows: 3vh 3vh 3vh;
     justify-content: space-between;
-    align-content: space-between;
+    align-content: center;
     row-gap:10%;
     min-height: 15vh;
+    padding: 0.8%;
+}
+
+#animationUi img{
+    height: 3vh;
 }
 
 
 #playPause{
     padding: 30%;
     grid-column: 3;
+    height: 3vh;
 }
 
 
@@ -120,8 +138,7 @@ html, body, #canvas {
     grid-row: 2;
     grid-column-start: 1;
     grid-column-end: 6;
-
-
+    align-self: center;
     min-width: fit-content;
     max-height: fit-content;
 }
@@ -142,8 +159,14 @@ html, body, #canvas {
 
 
 #nextCamera{
+    padding: 30%;
     grid-row: 3;
     grid-column: 5;
+    background-color: #4d9ce8;
+}
+
+#nextCamera img{
+    transform: scale(1.5);
 }
 
 
@@ -172,6 +195,7 @@ html, body, #canvas {
     padding: 0;
     padding-left: 1vw;
     padding-right: 1vw;
+    font-size: 0.85vw;
 }
 
 #simulationInfo{
@@ -180,32 +204,48 @@ html, body, #canvas {
 
 
 #Gmeter{
+    display: flex;
+    flex-direction: column;
     padding: 1%;
     position: absolute;
     translate: 100vw;
     transform: translate(-100%) translate(-0.5vw);
     bottom: 27vh;
+    align-items: center;
     justify-items: center;
+    height: fit-content;
 }
 
 #Gmeter div{
     margin: 0;
+    font-size: 1.7vh;
+}
+
+#Gmeter .title{
+    font-size: 2.7vh;
 }
 
 #GmeterCanvas{
-    width: 8vw;
+    height: 15vh;
+    margin-bottom: 3%;
 }
+
 
 #simulationStats{
     padding: 1%;
     position: absolute;
     translate: 100vw;
-    transform: translate(-95%) translate(-0.5vw) scale(0.9);
-    top: 0;
+    transform: translate(-100%) translate(-0.5vw);
+    top: 1vh;
     justify-items: center;
+    font-size: 1.5vh;
 }
 #simulationStats div{
     color: white;
+}
+
+#simulationStats .title{
+    font-size: 2vh;
 }
 
 .statsData{
